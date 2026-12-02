@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Cyber Accents */
+  --color-neon-pink: #FF007F;
+  --color-neon-purple: #8A2BE2;
+  --color-neon-cyan: #00F0FF;
+  --color-neon-gold: #FFD700;
+  
+  /* Status Accents */
+  --color-pk-red: #FF3366;
+  --color-pk-blue: #0088FF;
+  --color-success: #00FF88;
+  --color-warning: #FFBB00;
+  --color-danger: #FF2244;
+
+  /* Stage Backgrounds */
+  --bg-stage-dark: #0A0A12;
+  --bg-surface-translucent: rgba(18, 18, 30, 0.75);
+  --bg-card-glass: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B5C6;
+  --text-muted: #6C7289;
+  --text-gold-glow: #FFE57F;
+}
+
+body {
+  background-color: var(--bg-stage-dark);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+

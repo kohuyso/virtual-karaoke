@@ -1,0 +1,71 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum QueueStatus {
+  PENDING
+  PLAYING
+  COMPLETED
+  SKIPPED
+}
+
+enum GiftTier {
+  TIER_1
+  TIER_2
+  TIER_3
+  TIER_4
+}
+
+model Song {
+  id         String      @id @default(uuid())
+  title      String
+  artist     String
+  beatUrl    String
+  lrcUrl     String
+  duration   Int
+  genre      String      @default("pop")
+  playCount  Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  queueItems QueueItem[]
+
+  @@index([title, artist], name: "idx_song_title_artist")
+}
+
+model QueueItem {
+  id         String      @id @default(uuid())
+  songId     String
+  song       Song        @relation(fields: [songId], references: [id], onDelete: Cascade)
+  userId     String
+  userName   String
+  userAvatar String?
+  priority   Int         @default(0)
+  giftCoins  Int         @default(0)
+  status     QueueStatus @default(PENDING)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([status, priority(sort: Desc), createdAt(sort: Asc)], name: "idx_queue_status_priority")
+}
+
+model GiftLog {
+  id         String   @id @default(uuid())
+  userId     String
+  userName   String
+  userAvatar String?
+  giftId     String
+  giftName   String
+  coinValue  Int
+  tier       GiftTier
+  actionType String
+  createdAt  DateTime @default(now())
+
+  @@index([userId, coinValue], name: "idx_gift_user_coins")
+  @@index([createdAt(sort: Desc)], name: "idx_gift_created_at")
+}
+
